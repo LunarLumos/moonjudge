@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoonJudge - Contest</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <div class="layout">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">🌙</div>
+                <h2>MoonJudge</h2>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="/dashboard.html">Dashboard</a></li>
+                <li><a href="/contests.html">Contests</a></li>
+                <li><a href="#" onclick="toggleAdminPanel()" id="adminToggle" style="display:none;">Admin Panel</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div id="userInfo" class="user-info"></div>
+            </div>
+        </nav>
+        
+        <main class="main-content">
+            <header class="header">
+                <button class="btn btn-link" onclick="window.location.href='/contests.html'">← Back to Contests</button>
+                <h1 id="contestTitle">Contest</h1>
+            </header>
+            
+            <section class="content-section">
+                <div class="section-header">
+                    <h2>Problems</h2>
+                </div>
+                
+                <div id="problemsList" class="contests-grid">
+                </div>
+                
+                <div class="section-header" style="margin-top:40px;">
+                    <h2>Leaderboard</h2>
+                </div>
+                
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>User</th>
+                            <th>Solved</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody">
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    
+    <footer class="footer">Made by Aifee Aadil</footer>
+    
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        let contestId = null;
+        
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await getCurrentUser();
+            if (!user) {
+                window.location.href = '/login.html';
+                return;
+            }
+            
+            document.getElementById('userInfo').innerHTML = `${user.full_name}<br><small>${user.role}</small>`;
+            
+            if (user.role === 'SUPER_ADMIN' || user.role === 'CONTEST_MANAGER') {
+                document.getElementById('adminToggle').style.display = 'block';
+            }
+            
+            const params = new URLSearchParams(window.location.search);
+            contestId = parseInt(params.get('id'));
+            
+            if (!contestId) {
+                window.location.href = '/contests.html';
+                return;
+            }
+            
+            await loadContest();
+        });
+        
+        async function loadContest() {
+            const contest = await getContest(contestId);
+            if (contest) {
+                document.getElementById('contestTitle').textContent = contest.title;
+            }
+            
+            const problems = await getProblems(contestId);
+            if (problems) {
+                const html = problems.map(p => `
+                    <div class="contest-card">
+                        <h3>${p.title}</h3>
+                        <p>${p.description.substring(0, 100)}...</p>
+                        <div style="margin: 15px 0;">
+                            <span class="contest-badge">Points: ${p.points}</span>
+                            <span class="contest-badge">Time: ${p.time_limit}s</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="solveProblem(${p.id})">Solve</button>
+                    </div>
+                `).join('');
+                
+                document.getElementById('problemsList').innerHTML = html;
+            }
+            
+            const leaderboard = await getLeaderboard(contestId);
+            if (leaderboard) {
+                const html = leaderboard.map(entry => `
+                    <tr>
+                        <td><strong>#${entry.rank}</strong></td>
+                        <td>${entry.full_name}</td>
+                        <td>${entry.solves}</td>
+                        <td>${entry.score}</td>
+                    </tr>
+                `).join('');
+                
+                document.getElementById('leaderboardBody').innerHTML = html;
+            }
+        }
+        
+        function solveProblem(problemId) {
+            window.location.href = `problem.html?pid=${problemId}&cid=${contestId}`;
+        }
+    </script>
+</body>
+</html>

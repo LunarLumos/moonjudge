@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem - MoonJudge</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="navbar">
+        <h1>🌙 MoonJudge</h1>
+        <div class="nav-links">
+            <a href="index.html">Contests</a>
+            <a href="javascript:history.back()">← Back</a>
+        </div>
+        <div class="user-menu">
+            <div class="user-info">
+                <strong id="userName">User</strong>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="editor-container" style="margin-top: 20px;">
+            <!-- Problem Statement Panel -->
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <h2 id="problemTitle">Problem</h2>
+                </div>
+                <div class="panel-body">
+                    <h3>Description</h3>
+                    <p id="problemDescription">Loading...</p>
+                    
+                    <h3 style="margin-top: 20px;">Constraints</h3>
+                    <div style="background: #f5f5f5; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                        <p><strong>Time Limit:</strong> <span id="timeLimit">2</span>s</p>
+                        <p><strong>Memory Limit:</strong> <span id="memoryLimit">256</span>MB</p>
+                        <p><strong>Points:</strong> <span id="points">100</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Editor Panel -->
+            <div class="editor-panel">
+                <div class="panel-header">
+                    Solution
+                </div>
+                <div class="panel-body">
+                    <div class="language-select">
+                        <label for="languageSelect">Language:</label>
+                        <select id="languageSelect">
+                            <option value="cpp">C++</option>
+                            <option value="c">C</option>
+                        </select>
+                    </div>
+                    
+                    <textarea id="codeEditor" class="code-editor" placeholder="Write your solution here..."></textarea>
+                    
+                    <div class="editor-controls">
+                        <button class="btn btn-secondary" onclick="runCode()">▶ Run Code</button>
+                        <button class="btn btn-primary" onclick="submitCode()">Send Submit</button>
+                    </div>
+                    
+                    <div id="resultPanel" class="result-panel" style="display: none; margin-top: 20px;">
+                        <h4>Result</h4>
+                        <div id="resultContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="js/problem.js"></script>
+</body>
+</html>

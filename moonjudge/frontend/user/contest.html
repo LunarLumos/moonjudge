@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contest - MoonJudge</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="navbar">
+        <h1>🌙 MoonJudge</h1>
+        <div class="nav-links">
+            <a href="index.html">Contests</a>
+            <a href="#leaderboard">Leaderboard</a>
+            <a href="#submissions">My Submissions</a>
+        </div>
+        <div class="user-menu">
+            <div class="user-info">
+                <strong id="userName">User</strong>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <button class="btn btn-secondary" onclick="window.location.href='index.html'" style="margin-bottom: 20px;">← Back to Contests</button>
+        
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 30px;">
+                <h1 id="contestTitle" style="margin: 0; color: white;">Loading...</h1>
+                <p id="contestDescription" style="margin: 10px 0 0 0; opacity: 0.9;"></p>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 40px; margin-bottom: 20px;">Problems</h2>
+        <div class="problems-list" id="problemsList">
+            <p>Loading problems...</p>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="js/contest.js"></script>
+</body>
+</html>

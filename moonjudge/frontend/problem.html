@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoonJudge - Problem</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <div class="layout">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">🌙</div>
+                <h2>MoonJudge</h2>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="/dashboard.html">Dashboard</a></li>
+                <li><a href="/contests.html">Contests</a></li>
+                <li><a href="#" onclick="toggleAdminPanel()" id="adminToggle" style="display:none;">Admin Panel</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div id="userInfo" class="user-info"></div>
+            </div>
+        </nav>
+        
+        <main class="main-content">
+            <header class="header">
+                <button class="btn btn-link" onclick="history.back()">← Back</button>
+                <h1 id="problemTitle">Problem</h1>
+            </header>
+            
+            <section class="content-section problem-section">
+                <div class="problem-container">
+                    <div class="problem-statement">
+                        <h2>Description</h2>
+                        <div id="problemDesc" class="problem-description"></div>
+                        
+                        <h3>Constraints</h3>
+                        <div class="constraints">
+                            <p>Time Limit: <span id="timeLimit">2</span>s</p>
+                            <p>Memory Limit: <span id="memLimit">256</span>MB</p>
+                        </div>
+                        
+                        <div class="problem-stats">
+                            <div class="stat">
+                                <div class="stat-value" id="pointsValue">0</div>
+                                <div class="stat-label">Points</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="problem-editor">
+                        <div class="editor-header">
+                            <h3>Solution</h3>
+                            <select id="languageSelect" class="language-select">
+                                <option value="cpp">C++</option>
+                                <option value="c">C</option>
+                            </select>
+                        </div>
+                        
+                        <textarea id="codeEditor" class="code-editor" placeholder="Write your solution here..."></textarea>
+                        
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode()">▶ Run Code</button>
+                            <button class="btn btn-primary" onclick="submitCode()">Send Submit</button>
+                        </div>
+                        
+                        <div id="resultPanel" class="result-panel" style="display:none;">
+                            <h4>Result</h4>
+                            <div id="resultContent"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <footer class="footer">Made by Aifee Aadil</footer>
+    
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/problem.js"></script>
+</body>
+</html>

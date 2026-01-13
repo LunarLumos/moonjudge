@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MoonJudge</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="navbar">
+        <h1>🌙 MoonJudge Admin</h1>
+        <div class="navbar-right">
+            <div class="user-info">
+                <strong id="userName">Admin</strong>
+                <small id="userRole">SUPER_ADMIN</small>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>Navigation</h2>
+            <ul class="sidebar-nav">
+                <li><a href="#dashboard" class="nav-link active" onclick="switchTab('dashboard')">📊 Dashboard</a></li>
+                <li><a href="#users" class="nav-link" onclick="switchTab('users')">👥 Users</a></li>
+                <li><a href="#contests" class="nav-link" onclick="switchTab('contests')">🏆 Contests</a></li>
+                <li><a href="#problems" class="nav-link" onclick="switchTab('problems')">📝 Problems</a></li>
+                <li><a href="#logs" class="nav-link" onclick="switchTab('logs')">📋 Logs</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <h2>Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <div class="value" id="totalUsers">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Contests</h3>
+                        <div class="value" id="activeContests">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Problems</h3>
+                        <div class="value" id="totalProblems">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Submissions</h3>
+                        <div class="value" id="totalSubmissions">0</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Activity</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentActivity">No recent activity</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="users" class="tab-content">
+                <h2>User Management</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Users List</h3>
+                    </div>
+                    <div class="card-body">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTable">
+                                <tr><td colspan="6" class="text-center">Loading users...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contests Tab -->
+            <div id="contests" class="tab-content">
+                <h2>Contest Management</h2>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Create New Contest</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="contestForm" onsubmit="createNewContest(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contestTitle">Contest Title</label>
+                                    <input type="text" id="contestTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contestJoinType">Join Type</label>
+                                    <select id="contestJoinType" required>
+                                        <option value="public">Public</option>
+                                        <option value="private">Private</option>
+                                        <option value="password">Password Protected</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group form-row full">
+                                <label for="contestDescription">Description</label>
+                                <textarea id="contestDescription" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Create Contest</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Active Contests</h3>
+                    </div>
+                    <div class="card-body">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Status</th>
+                                    <th>Problems</th>
+                                    <th>Join Type</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contestsTable">
+                                <tr><td colspan="6" class="text-center">Loading contests...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Problems Tab -->
+            <div id="problems" class="tab-content">
+                <h2>Problem Management</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Select Contest</h3>
+                    </div>
+                    <div class="card-body">
+                        <select id="contestSelect" onchange="loadProblemsList()">
+                            <option value="">Select a contest...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card" id="problemsCard" style="display: none;">
+                    <div class="card-header">
+                        <h3>Add New Problem</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="problemForm" onsubmit="createNewProblem(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="problemTitle">Problem Title</label>
+                                    <input type="text" id="problemTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="problemDifficulty">Difficulty</label>
+                                    <select id="problemDifficulty" required>
+                                        <option value="easy">Easy</option>
+                                        <option value="medium">Medium</option>
+                                        <option value="hard">Hard</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="problemTime">Time Limit (seconds)</label>
+                                    <input type="number" id="problemTime" value="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="problemMemory">Memory Limit (MB)</label>
+                                    <input type="number" id="problemMemory" value="256" required>
+                                </div>
+                            </div>
+                            <div class="form-group form-row full">
+                                <label for="problemDescription">Description</label>
+                                <textarea id="problemDescription" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Create Problem</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card" id="problemsListCard" style="display: none;">
+                    <div class="card-header">
+                        <h3>Problems in Contest</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="problemsList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logs Tab -->
+            <div id="logs" class="tab-content">
+                <h2>System Logs</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Logs</h3>
+                    </div>
+                    <div class="card-body">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logsTable">
+                                <tr><td colspan="4" class="text-center">Loading logs...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
